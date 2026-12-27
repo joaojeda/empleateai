@@ -14,5 +14,6 @@ export default async function DashboardPage() {
     supabase.from('applications').select('id', { count: 'exact', head: true }),
     supabase.from('interviews').select('id', { count: 'exact', head: true }).not('scheduled_at', 'is', null),
   ])
-  return <DashboardShell email={user.email ?? ''} fullName={profile?.full_name ?? ''} role={profile?.role ?? 'user'} initialCv={normalizeMasterCv(profile?.master_cv_json)} kpis={{ applications: applicationsCount ?? 0, interviews: interviewsCount ?? 0 }} />
+  const metadataName = typeof user.user_metadata?.full_name === 'string' ? user.user_metadata.full_name : typeof user.user_metadata?.name === 'string' ? user.user_metadata.name : ''
+  return <DashboardShell email={user.email ?? ''} fullName={profile?.full_name || metadataName} role={profile?.role ?? 'user'} initialCv={normalizeMasterCv(profile?.master_cv_json)} kpis={{ applications: applicationsCount ?? 0, interviews: interviewsCount ?? 0 }} />
 }
